@@ -1,0 +1,12 @@
+[app]
+description="Hello Service"
+exec_start="python /mnt/coding/coding/pysystemdgenerator/systemdgenerator/test/hello.py"
+working_dir="/mnt/coding/coding/pysystemdgenerator/systemdgenerator/test"
+user="root"
+
+[environment]
+envs=[
+  { key = "message", value = "Hello There!"},
+  { key = "name", value = "Secret"}
+]
+env_files = ["/mnt/coding/coding/pysystemdgenerator/systemdgenerator/test/.env"]

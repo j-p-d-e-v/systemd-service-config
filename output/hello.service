@@ -1,0 +1,28 @@
+[Unit]
+Description=Hello Service
+After=network.target
+Wants=network-online.target
+
+[Service]
+# Run as this user (change to your Linux username)
+User=root
+
+Environment="message=Hello There!"
+Environment="name=Secret"
+EnvironmentFile=/mnt/coding/coding/pysystemdgenerator/systemdgenerator/test/.env
+
+
+# The command to run your app
+ExecStart=python /mnt/coding/coding/pysystemdgenerator/systemdgenerator/test/hello.py
+WorkingDirectory=/mnt/coding/coding/pysystemdgenerator/systemdgenerator/test
+# Restart policy
+Restart=on-failure
+RestartSec=5
+
+# Logging to journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=systemdgen
+
+[Install]
+WantedBy=multi-user.target

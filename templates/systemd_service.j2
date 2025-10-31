@@ -1,0 +1,32 @@
+[Unit]
+Description={{ description }}
+After=network.target
+Wants=network-online.target
+
+[Service]
+# Run as this user (change to your Linux username)
+{% if user -%}
+User={{ user }}
+{% endif %}
+{% for env in envs -%}
+Environment="{{env.key}}={{env.value}}"
+{% endfor -%}
+{% for path in env_files -%}
+EnvironmentFile={{ path }}
+{% endfor %}
+
+# The command to run your app
+ExecStart={{ exec_start }}
+WorkingDirectory={{ working_dir }}
+# Restart policy
+Restart=on-failure
+RestartSec=5
+
+# Logging to journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=systemdgen
+
+[Install]
+WantedBy=multi-user.target
+
